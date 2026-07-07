@@ -1,0 +1,279 @@
+{% extends "base.html" %}
+{% block title %}Sign Up{% endblock %}
+
+{% block content %}
+<style>
+    @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+
+    :root {
+        --white: #fff;
+        --black: #000; 
+        --lightBlue: #17a;
+    }
+
+    * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        font-family: 'Poppins', sans-serif;
+    }
+
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        min-height: 100vh;
+    }
+
+    .wrapper {
+        position: relative;
+        width: 800px;
+        height: 650px;
+        background: var(--white);
+        border: 2px solid var(--black);
+        border-radius: 10px;
+        box-shadow: 0 0 20px var(--black);
+        overflow: hidden;
+    }
+
+    .wrapper .form-box {
+        position: absolute;
+        top: 0;
+        width: 50%;
+        height: 100%;
+        display: flex;
+        justify-content: center;
+        flex-direction: column;
+        padding: 0 60px;
+    }
+
+    .form-box h2 {
+        margin-bottom: 5px;
+        position: relative;
+        font-size: 32px;
+        color: var(--black);
+        text-align: center;
+    }
+
+    .form-box h2::after {
+        content: "";
+        position: absolute;
+        bottom: -10px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 40px;
+        height: 4px;
+        background: var(--black);
+    }
+
+    .form-box .input-box {
+        position: relative;
+        width: 100%;
+        height: 50px;
+        margin: 15px 0;
+    }
+
+    .input-box input, .input-box textarea, .input-box select {
+        width: 100%;
+        height: 100%;
+        background: transparent;
+        color: var(--black);
+        font-size: 16px;
+        font-weight: 500;
+        border: none;
+        outline: none;
+        border-bottom: 2px solid var(--black);
+        transition: .5s;
+        padding-right: 20px;
+    }
+
+    .input-box input:focus,
+    .input-box input:valid,
+    .input-box textarea:focus,
+    .input-box textarea:valid,
+    .input-box select:focus,
+    .input-box select:valid {
+        border-bottom-color: var(--lightBlue);
+    }
+
+    .input-box label {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        font-size: 16px;
+        color: var(--black);
+        pointer-events: none;
+        transition: 0.5s;
+    }
+
+    .input-box input:focus~label,
+    .input-box input:valid~label,
+    .input-box textarea:focus~label,
+    .input-box textarea:valid~label,
+    .input-box select:focus~label,
+    .input-box select:valid~label {
+        top: -5px;
+        color: var(--lightBlue);
+    }
+
+    .input-box i {
+        position: absolute;
+        top: 50%;
+        right: 0;
+        transform: translateY(-50%);
+        font-size: 18px;
+        transition: 0.5s;
+    }
+
+    form button {
+        width: 100%;
+        height: 45px;
+        background-color: var(--black);
+        color: var(--white);
+        border: none;
+        outline: none;
+        border-radius: 40px;
+        cursor: pointer;
+        font-size: 16px;
+        font-weight: 600;
+        transition: .3s;
+    }
+
+    form button:hover {
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.8);
+    }
+
+    .wrapper .info-text {
+        position: absolute;
+        top: 0;
+        right: 0;
+        width: 50%;
+        height: 100%;
+        background: var(--black);
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding: 0 40px;
+        color: var(--white);
+        text-align: right;
+    }
+
+    .wrapper .info-text h2 {
+        font-size: 36px;
+        text-transform: uppercase;
+        line-height: 1.3;
+        margin-bottom: 20px;
+    }
+
+    .wrapper .info-text p {
+        font-size: 16px;
+    }
+
+    .animation {
+        opacity: 0;
+        filter: blur(5px);
+        transform: translateX(100%);
+        transition: all 1s;
+    }
+
+    .show {
+        opacity: 1;
+        filter: blur(0);
+        transform: translateX(0);
+    }
+
+    .login-link {
+        text-align: center;
+        margin-top: 15px;
+    }
+
+    .login-link a {
+        color: var(--lightBlue);
+        text-decoration: none;
+        font-weight: 600;
+    }
+
+    .login-link a:hover {
+        text-decoration: underline;
+    }
+</style>
+<div class="container-fluid  m-0 d-flex justify-content-center align-items-center">
+<div class="wrapper">
+    <div class="form-box ">
+        <h2 class="animation">Sign Up</h2>
+        <form action="{% url 'register' %}" method="post">
+            {% csrf_token %}
+            <div class="input-box animation">
+                <input type="text" name="name" id="name" value="{{values.name}}" required>
+                <label for="name">Name</label>
+                <i class='bx bxs-user'></i>
+            </div>
+            <div class="input-box animation">
+                <input type="email" name="email" id="email" value="{{values.email}}" required>
+                <label for="email">Email</label>
+                <i class='bx bxs-envelope'></i>
+            </div>
+            <div class="input-box animation">
+                <input type="password" name="password" id="password" required>
+                <label for="password">Password</label>
+                <i class='bx bxs-lock-alt'></i>
+            </div>
+            <div class="input-box animation">
+                <textarea name="address" id="address" rows="3" required>{{values.addr}}</textarea>
+                <label for="address">Address</label>
+                <i class='bx bxs-home'></i>
+            </div>
+            <div class="input-box animation">
+                <input type="text" name="pincode" id="pincode" value="{{values.pin}}" required>
+                <label for="pincode">Pincode</label>
+                <i class='bx bxs-map'></i>
+            </div>
+            <div class="input-box animation">
+                <input type="text" name="phone" id="phone" value="{{values.phone}}" required>
+                <label for="phone">Contact Number</label>
+                <i class='bx bxs-phone'></i>
+            </div>
+            <div class="input-box animation">
+                <select name="gender" id="gender" required>
+                    <option value="">Select Gender</option>
+                    <option value="male">Male</option>
+                    <option value="female">Female</option>
+                </select>
+                <label for="gender">Gender</label>
+                <i class='bx bxs-user-detail'></i>
+            </div>
+            <button type="submit" class="animation">Sign Up</button>
+        </form>
+        <div class="login-link animation mb-1">
+            <a href="{% url 'login' %}">Already registered? Login here</a>
+        </div>
+    </div>
+    <div class="info-text">
+        <h2 class="animation">Welcome!</h2>
+        <p class="animation">Join our community and start your journey with us.</p>
+    </div>
+</div>
+
+<script>
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('show');
+            } else {
+                entry.target.classList.remove('show');
+            }
+        });
+    });
+
+    const animatedElements = document.querySelectorAll('.animation');
+    animatedElements.forEach((el) => observer.observe(el));
+</script>
+
+{% if err %}
+<div class="alert alert-danger" role="alert">
+    {{err}}
+</div>
+{% endif %}
+</div>
+{% endblock %}

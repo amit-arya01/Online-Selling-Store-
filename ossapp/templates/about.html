@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="en">
+{% load static %}
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+
+    <link rel="stylesheet" href="{% static 'css/bootstrap.css' %}">
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.1.2/css/all.min.css" integrity="sha512-1sCRPdkRXhBV2PBLUdRb4tMg1w2YPf37qatUFeS7zlBy7jJI8Lf4VHwWfZZfpXtYSLy85pkm9GaYVYMfw5BC1A==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <script src="{% static 'js/bootstrap.bundle.js' %}"></script>
+    <title>Bootstrap demo</title>
+  </head>
+    <body>
+
+        <div class="container-fluid">
+        <!-- outer start -->
+
+        {% include "navbar.html" %}
+
+
+            <!-- slider start -->
+            <div class="row mt-3">
+              <p>Welcome to Softpro India</p>
+
+              <p>
+
+                  The largest learning center of North India imparting training to more than 5000 future Engineers every year.
+                  By nourishing, skilling & training lacs of Students of not only the city or state but the whole North India region through trainings, Workshops and Industry Academia Interaction Programs, Softpro got recognized as the Largest Learning Center of North India.
+                </p>
+            </div>
+            <!-- slider end -->
+
+
+
+            <!-- section start -->
+            <div class="row mt-3">
+                <div class="accordion" id="accordionExample">
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingOne">
+                        <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#collapseOne" aria-expanded="true" aria-controls="collapseOne">
+                          Our Values
+                        </button>
+                      </h2>
+                      <div id="collapseOne" class="accordion-collapse collapse show" aria-labelledby="headingOne" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                          <p>Softpro India has very recently been trusted by several Engineering Colleges to conduct In-House Training Programs in the coming months. With several MOUs already signed, Expert Teams of Softpro are being invited to different Engineering Colleges to train the students on technologies most suitable for their career growth. This includes Training on HR Skills and Technical Training for the students of B. Tech. Computer Science, Information Technology, Civil Engineering, Mechanical Engineering, Electrical Engineering and Electronics & Communication.</p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingTwo">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseTwo" aria-expanded="false" aria-controls="collapseTwo">
+                          Why Choose Us?
+
+                        </button>
+                      </h2>
+                      <div id="collapseTwo" class="accordion-collapse collapse" aria-labelledby="headingTwo" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                          <p>All these services by Softpro are aimed directly and indirectly towards contributing to the growth of the nation as it is the youth that is the future of our country and equipping them the technical skill set will result in the overall growth of India.
+        
+                          </p>
+                        </div>
+                      </div>
+                    </div>
+                    <div class="accordion-item">
+                      <h2 class="accordion-header" id="headingThree">
+                        <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#collapseThree" aria-expanded="false" aria-controls="collapseThree">
+                          Join Our Community
+                        </button>
+                      </h2>
+                      <div id="collapseThree" class="accordion-collapse collapse" aria-labelledby="headingThree" data-bs-parent="#accordionExample">
+                        <div class="accordion-body">
+                          <p>Explore our website to check out our courses, trainings, soft skill learning program.
+        
+                            Be Industry ready guy.
+                            
+                            </p>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+            </div>
+            <!-- section end -->
+
+
+
+            <!-- product start -->
+            
+                
+               
+
+            <div class="row mt-5">
+                
+               
+            
+                
+            </div>
+            <!-- product end -->
+
+
+            {% include 'footer.html' %}
+
+        
+        <!-- outer end -->
+        </div>
+  
+    </body>
+</html>
